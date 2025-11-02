@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kavin K Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      .gradient-bg {
+        background: linear-gradient(135deg, #02035c 0%, #7a103a 100%);
+      }
+      .card-hover {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+      .skill-bar {
+        transition: width 1s ease-in-out;
+      }
+      .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 shadow-sm">
+      <div class="max-w-6xl mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="text-2xl font-bold text-gray-800">Kavin.K</div>
+          <div class="hidden md:flex space-x-8">
+            <a
+              href="#home"
+              class="text-gray-600 hover:text-blue-600 transition-colors"
+              >Home</a
+            >
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-blue-600 transition-colors"
+              >About</a
+            >
+            <a
+              href="#portfolio"
+              class="text-gray-600 hover:text-blue-600 transition-colors"
+              >Portfolio</a
+            >
+            <a
+              href="#contact"
+              class="text-gray-600 hover:text-blue-600 transition-colors"
+              >Contact</a
+            >
+          </div>
+          <button id="mobile-menu" class="md:hidden text-gray-600">
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="home"
+      class="gradient-bg min-h-screen flex items-center justify-center text-white"
+    >
+      <div class="text-center px-6 fade-in">
+        <!-- Main Profile Image -->
+        <div class="flex justify-center items-center mt-10">
+          <img
+            src="kavinnn.png"
+            alt="Kavin.K - Full Stack Developer"
+            class="w-[220px] h-[220px] object-cover rounded-full border-4 border-indigo-200 shadow-lg"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+        </div>
+
+        <!-- <div
+          class="w-32 h-32 mx-auto mb-8 rounded-full bg-white/20 flex items-center justify-center text-6xl"
+        >
+          👨‍💻
+        </div> -->
+        <h1 class="text-5xl md:text-7xl font-bold mb-6">Hi, I'm Kavin.K</h1>
+        <p class="text-xl md:text-2xl mb-8 text-white/90">
+          Full Stack Developer
+        </p>
+        <div class="space-x-4">
+          <button
+            onclick="scrollToSection('portfolio')"
+            class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+          >
+            View My Work
+          </button>
+          <button
+            onclick="scrollToSection('contact')"
+            class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition-colors"
+          >
+            Get In Touch
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-800 mb-4">About Me</h2>
+          <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+            I'm a passionate Junior developer creating web developer digital
+            experiences that make a difference. I love turning complex problems
+            into simple, beautiful solutions.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <h3 class="text-2xl font-semibold mb-6 text-gray-800">My Skills</h3>
+            <div class="space-y-4">
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700">HTML</span>
+                  <span class="text-gray-500">95%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div
+                    class="skill-bar bg-orange-600 h-2 rounded-full"
+                    style="width: 0%"
+                    data-width="95%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700">CSS</span>
+                  <span class="text-gray-500">90%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div
+                    class="skill-bar bg-blue-600 h-2 rounded-full"
+                    style="width: 0%"
+                    data-width="90%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700">JavaScript</span>
+                  <span class="text-gray-500">88%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div
+                    class="skill-bar bg-yellow-600 h-2 rounded-full"
+                    style="width: 0%"
+                    data-width="88%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700">React</span>
+                  <span class="text-gray-500">80%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div
+                    class="skill-bar bg-cyan-600 h-2 rounded-full"
+                    style="width: 0%"
+                    data-width="90%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700">Python</span>
+                  <span class="text-gray-500">60%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div
+                    class="skill-bar bg-purple-600 h-2 rounded-full"
+                    style="width: 0%"
+                    data-width="90%"
+                  ></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-2">
+                  <span class="text-gray-700">Mysql</span>
+                  <span class="text-gray-500">75%</span>
+                </div>
+                <div class="bg-gray-200 rounded-full h-2">
+                  <div
+                    class="skill-bar bg-green-600 h-2 rounded-full"
+                    style="width: 0%"
+                    data-width="75%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <div class="bg-gray-50 p-8 rounded-2xl">
+              <h3 class="text-2xl font-semibold mb-4 text-gray-800">
+                What I Do
+              </h3>
+              <div class="space-y-4">
+                <div class="flex items-start space-x-3">
+                  <div class="text-2xl">🎨</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Web Design</h4>
+                    <p class="text-gray-600">
+                      Creating beautiful, user-friendly interfaces
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="text-2xl">⚡</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Development</h4>
+                    <p class="text-gray-600">
+                      Building fast, scalable web applications
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-start space-x-3">
+                  <div class="text-2xl">📱</div>
+                  <div>
+                    <h4 class="font-semibold text-gray-800">Mobile First</h4>
+                    <p class="text-gray-600">
+                      Responsive design for all devices
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-gray-50">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-800 mb-4">My Portfolio</h2>
+          <p class="text-xl text-gray-600">
+            Here are some of my recent projects
+          </p>
+        </div>
+
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover fade-in"
+        >
+          <!-- Replace gradient section with an actual image -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 p-6">
+            <!-- Card 1 -->
+            <div
+              class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover fade-in"
+            >
+              <div class="h-48 w-full overflow-hidden">
+                <img
+                  src="download.jpg"
+                  alt="Face recognition attendance system"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                  Face recognition attendance system
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  A web app that automates attendance tracking using facial
+                  recognition. Built with React for the frontend and Node.js for
+                  the backend.
+                </p>
+                <div class="flex space-x-2">
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm"
+                    >Python</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm"
+                    >vs.code</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm"
+                    >React.js</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div
+              class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover fade-in"
+            >
+              <div class="h-48 w-full overflow-hidden">
+                <img
+                  src="object-detection-models.jpg"
+                  alt="Object Detection"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                  Object Detection
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  A real-time object detection system using computer vision,
+                  powered by Vue.js for UI and D3.js for visual analytics.
+                </p>
+                <div class="flex space-x-2">
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm"
+                    >Python</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm"
+                    >vs.code</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm"
+                    >React.js</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div
+              class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover fade-in"
+            >
+              <div class="h-48 w-full overflow-hidden">
+                <img
+                  src="visual.jpg"
+                  alt="Visual Whiteboard"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <div class="p-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-800">
+                  Visual Whiteboard
+                </h3>
+                <p class="text-gray-600 mb-4">
+                  A collaborative whiteboard app for brainstorming and UI
+                  design.
+                </p>
+                <div class="flex space-x-2">
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm"
+                    >Python</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-purple-100 text-purple-600 rounded-full text-sm"
+                    >vs.code</span
+                  >
+                  <span
+                    class="px-3 py-1 bg-yellow-100 text-yellow-600 rounded-full text-sm"
+                    >React.js</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-16 fade-in">
+          <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+          <p class="text-xl text-gray-600">
+            Let's work together on your next project
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-12">
+          <div class="fade-in">
+            <h3 class="text-2xl font-semibold mb-6 text-gray-800">
+              Contact Info
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-center space-x-3">
+                <div class="text-2xl">📧</div>
+                <div>
+                  <p class="font-semibold text-gray-800">Email</p>
+                  <p class="text-gray-600">kavinkumar152005@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div class="text-2xl">📱</div>
+                <div>
+                  <p class="font-semibold text-gray-800">Phone</p>
+                  <p class="text-gray-600">+91 8807172835</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-3">
+                <div class="text-2xl">📍</div>
+                <div>
+                  <p class="font-semibold text-gray-800">Location</p>
+                  <p class="text-gray-600">Dharmapuri,TN</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <h4 class="font-semibold mb-4 text-gray-800">Follow Me</h4>
+              <div class="flex space-x-4">
+                <button
+                  class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center hover:bg-blue-700 transition-colors"
+                >
+                  📘
+                </button>
+                <button
+                  class="w-12 h-12 bg-blue-400 text-white rounded-full flex items-center justify-center hover:bg-blue-500 transition-colors"
+                >
+                  🐦
+                </button>
+                <button
+                  class="w-12 h-12 bg-blue-800 text-white rounded-full flex items-center justify-center hover:bg-blue-900 transition-colors"
+                >
+                  💼
+                </button>
+                <button
+                  class="w-12 h-12 bg-gray-800 text-white rounded-full flex items-center justify-center hover:bg-gray-900 transition-colors"
+                >
+                  🐙
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="fade-in">
+            <form class="space-y-6" onsubmit="handleSubmit(event)">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2"
+                  >Message</label
+                >
+                <textarea
+                  rows="5"
+                  required
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+              >
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <p>&copy; 2025 Kavin.K. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scrolling
+      function scrollToSection(sectionId) {
+        document.getElementById(sectionId).scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+
+      // Navigation links
+      document.querySelectorAll('nav a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute("href").substring(1);
+          scrollToSection(targetId);
+        });
+      });
+
+      // Mobile menu toggle
+      document
+        .getElementById("mobile-menu")
+        .addEventListener("click", function () {
+          // Simple mobile menu implementation
+          alert("Mobile menu would open here in a full implementation");
+        });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Animate skill bars when they come into view
+      const skillObserver = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const skillBars = entry.target.querySelectorAll(".skill-bar");
+            skillBars.forEach((bar) => {
+              const width = bar.getAttribute("data-width");
+              setTimeout(() => {
+                bar.style.width = width;
+              }, 500);
+            });
+          }
+        });
+      }, observerOptions);
+
+      const aboutSection = document.getElementById("about");
+      if (aboutSection) {
+        skillObserver.observe(aboutSection);
+      }
+
+      // Form submission
+      function handleSubmit(event) {
+        event.preventDefault();
+        alert(
+          "Thank you for your message! This is a demo form - in a real site, this would send your message."
+        );
+      }
+
+      // Initialize first fade-in element
+      setTimeout(() => {
+        document.querySelector(".fade-in").classList.add("visible");
+      }, 300);
+    </script>
+    <script>
+      (function () {
+        function c() {
+          var b = a.contentDocument || a.contentWindow.document;
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'97bdfa1b5143c464',t:'MTc1NzMyOTU5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
